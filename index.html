@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111d32"><title>Gold Loan | Interest Calculator</title>
+<style>
+:root{--navy:#111d32;--navy2:#1b3152;--blue:#386cf4;--bg:#f3f6fb;--ink:#172238;--muted:#748097;--line:#e5eaf2;--green:#078b72;--shadow:0 14px 40px #1528470c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:22px max(18px,calc((100% - 1060px)/2))}
+.head{max-width:1060px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff18;display:grid;place-items:center;font-size:24px}.brand b{font-size:18px}.brand small{display:block;color:#b9c8df;font-size:12px}.headtag{font-size:12px;color:#dce7f8;border:1px solid #ffffff30;border-radius:30px;padding:7px 11px}
+main{max-width:1060px;margin:26px auto;padding:0 18px 48px}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.intro h1{font-size:26px;letter-spacing:-.7px;margin:0}.intro p{margin:5px 0 0;color:var(--muted)}.autosave{color:var(--green);background:#e6f6f1;border-radius:30px;padding:7px 11px;font-size:12px;white-space:nowrap}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:0;border-radius:10px;padding:10px 15px;background:#e7ecf5;color:#53617a;font-weight:700;cursor:pointer}.tab.active{background:var(--navy);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:17px}.cardhead{padding:18px 20px;border-bottom:1px solid var(--line)}.cardhead h2{margin:0;font-size:16px}.cardhead p{margin:4px 0 0;font-size:12px;color:var(--muted)}.pad{padding:20px}
+.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;font-size:12px;font-weight:750;color:#53617a;margin-bottom:7px}.field input,.field select{width:100%;padding:13px 14px;border:1px solid #dce3ed;border-radius:11px;background:#fbfcfe;color:var(--ink);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:#7c9df5;box-shadow:0 0 0 3px #386cf41a}.field input.amount{font-size:19px;font-weight:750}
+.resultbox{margin-top:18px;background:linear-gradient(130deg,#142641,#203f69);border-radius:16px;padding:18px;color:#fff}.resulttop{display:flex;justify-content:space-between;gap:10px;align-items:center}.resulttop span{font-size:12px;color:#c7d5e9}.slab{background:#ffffff18;border:1px solid #ffffff2b;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:700}.resultgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:17px}.metric{background:#ffffff10;border:1px solid #ffffff1c;border-radius:12px;padding:13px}.metric span{display:block;color:#c6d5e9;font-size:11px;text-transform:uppercase;letter-spacing:.4px}.metric strong{display:block;margin-top:7px;font-size:19px;font-variant-numeric:tabular-nums}.metric.day{background:#e6f6f1;color:#06614f}.metric.day span{color:#2f7f6e}.metric.total{background:#fff;color:var(--navy)}.metric.total span{color:#64728a}.metric.total strong{font-size:21px;color:#2459d7}.formula{font-size:11px;color:#c4d1e3;margin-top:13px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:430px}th{background:#f8fafd;color:#6c7890;text-transform:uppercase;font-size:10px;letter-spacing:.5px;text-align:left;padding:12px 11px;border-bottom:1px solid var(--line)}td{padding:9px;border-bottom:1px solid #edf0f5}tbody tr:last-child td{border-bottom:0}.cellinput{width:100%;min-width:90px;padding:9px;border:1px solid #dce3ed;border-radius:8px;font:13px inherit;color:var(--ink);background:#fff}.cellinput.name{font-weight:700;font-size:15px}.btn{border:0;border-radius:10px;padding:9px 13px;font:700 13px inherit;cursor:pointer;white-space:nowrap}.primary{background:var(--blue);color:#fff}.soft{background:#edf2ff;color:#2e59c8}.danger{background:#fff0f1;color:#c43e4b}.dirty{background:var(--blue);color:#fff}.empty{text-align:center;color:var(--muted);padding:25px}.hint{font-size:11px;color:var(--muted);margin-top:9px}.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:16px}
+.sh{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.sh .cellinput.name{max-width:260px}.acts{display:flex;gap:8px}.addbar{padding:12px 16px;border-top:1px solid var(--line)}.newscheme{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.newscheme .cellinput{max-width:260px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1}
+@media(max-width:650px){header{padding:17px 16px}.intro{align-items:flex-start;flex-direction:column}.intro h1{font-size:23px}.pad{padding:15px}.calcgrid{grid-template-columns:1fr}.resultgrid{grid-template-columns:1fr 1fr}.metric.total{grid-column:1/-1}.cardhead{padding:15px}.headtag{font-size:10px}}
+</style></head>
+<body>
+<header><div class="head"><div class="brand"><div class="logo">₹</div><div><b>Gold Loan Calculator</b><small>Smart interest calculation desk</small></div></div><span class="headtag">LIVE CALCULATION</span></div></header>
+<main>
+<div class="intro"><div><h1>Interest Calculator</h1><p>Scheme chuno, amount aur days daalo — days ke hisaab se rate automatic select hoga.</p></div><span class="autosave">● Schemes permanently saved</span></div>
+<div class="tabs"><button class="tab active" data-tab="calc">Calculator</button><button class="tab" data-tab="master">Scheme Manager</button></div>
+
+<section id="calc">
+<div class="card"><div class="cardhead"><h2>Loan calculation</h2><p>Sab kuch live update hota hai — koi button dabane ki zarurat nahi.</p></div><div class="pad">
+<div class="calcgrid">
+<div class="field"><label for="scheme">SCHEME</label><select id="scheme"></select></div>
+<div class="field"><label for="amount">PRINCIPAL AMOUNT (₹)</label><input class="amount" id="amount" type="number" min="0" step="0.01" value="100000" placeholder="Enter loan amount"></div>
+<div class="field"><label for="days">LOAN PERIOD (DAYS)</label><input id="days" type="number" min="1" step="1" value="45" placeholder="Enter number of days"></div>
+<div class="field"><label for="yearBasis">INTEREST CALCULATION BASIS</label><select id="yearBasis"><option value="365">365 days</option><option value="360">360 days</option></select></div>
+</div>
+<div class="resultbox"><div class="resulttop"><span>APPLICABLE INTEREST RATE</span><b class="slab" id="slab">—</b></div>
+<div class="resultgrid">
+<div class="metric day"><span>Per day interest</span><strong id="perday">—</strong></div>
+<div class="metric"><span>Interest amount</span><strong id="interest">—</strong></div>
+<div class="metric"><span>Principal</span><strong id="principalOut">—</strong></div>
+<div class="metric total"><span>Total amount</span><strong id="total">—</strong></div></div>
+<div class="formula" id="formula"></div></div>
+<div class="hint">Interest utne hi days ka lagta hai jitne aapne daale, aur un days ki range ka rate apply hota hai (Scheme Manager me aapne jo set kiya hai).</div>
+</div></div>
+</section>
+
+<section id="master" class="hidden">
+<div class="card"><div class="cardhead"><h2>Nayi scheme add karein</h2><p>Naam daalke add karo, phir uske slabs (days ki range + rate) apne hisaab se badlo. Quarterly / 6-monthly jaisi range bhi khud bana sakte ho.</p></div>
+<div class="pad newscheme"><input class="cellinput" id="newName" maxlength="30" placeholder="Scheme name (e.g. OGL, IGL)"><button class="btn primary" id="addBtn" type="button">＋ Add scheme</button></div></div>
+<div id="schemeList"></div>
+<p class="hint">Har scheme ke slab me From day, To day (khaali = koi limit nahi) aur Rate % khud edit kar sakte ho. Rate khaali chhodoge to calculator "rate set nahi" dikhayega. Add / Update / Delete turant is browser me permanent save ho jaata hai — wahi browser/device use karein.</p>
+</section>
+<div class="foot">Gold Loan Calculator • Single HTML file • Works offline after download</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const KEY="goldLoanCalculatorSchemes_v4",OLD="goldLoanCalculatorSchemes_v3";
+/* Starter rates: manappuram.com (Dec 2026). Monthly / bimonthly / quarterly / base. null = official page par published nahi */
+const official=[["MT+5",[9.9,17,22,24]],["SA+1",[11.5,20,24,24]],["DS",[12,20,24,24]],["SL",[16,null,null,24]],["TMA0",[19,null,null,24]],["TMA1",[17,null,null,24]],["TMA1A",[17.25,null,null,24]],["TMA2",[16,null,null,24]],["TMA3",[15.75,null,null,24]],["TMA3A",[15.5,null,null,24]],["TMA4",[12,null,null,24]],["TMA5",[12,null,null,24]],["TMA6",[9.9,null,null,24]],["Y",[9.9,null,null,18]],["MT+1",[13,null,null,24]],["MT+2",[14.5,null,null,24]],["MT+3",[15.5,null,null,24]]];
+const DEF=[[1,33],[34,60],[61,90],[91,null]];
+const mkSlabs=r=>DEF.map((d,i)=>({from:d[0],to:d[1],rate:(r&&r[i]!==undefined)?r[i]:null}));
+const $=id=>document.getElementById(id);
+let schemes=load();
+if(localStorage.getItem(KEY)===null)persist();
+function load(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(raw!==null){const d=JSON.parse(raw);if(Array.isArray(d))return d}
+  const old=localStorage.getItem(OLD);
+  if(old!==null){const d=JSON.parse(old);if(Array.isArray(d))return d.map((s,i)=>({id:s.id||i+1,name:s.name,slabs:mkSlabs((s.t&&s.t[90])||s.rates||[])}))}
+ }catch(e){}
+ return official.map((o,i)=>({id:i+1,name:o[0],slabs:mkSlabs(o[1])}));
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(schemes));return true}catch(e){alert("Browser storage available nahi hai. Site storage enable karein.");return false}}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),1900)}
+function money(n){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2,maximumFractionDigits:2}).format(n)}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const slabLabel=sl=>sl.to==null?`${sl.from}+ DAYS`:`${sl.from}–${sl.to} DAYS`;
+function drawSelect(){
+ const s=$("scheme"),old=s.value;s.innerHTML="";
+ schemes.forEach(x=>{const o=document.createElement("option");o.value=String(x.id);o.textContent=x.name;s.appendChild(o)});
+ if(schemes.some(x=>String(x.id)===old))s.value=old;
+ updateCalc();
+}
+function updateCalc(){
+ const p=Number($("amount").value),d=Number($("days").value),s=schemes.find(x=>String(x.id)===$("scheme").value),basis=Number($("yearBasis").value);
+ const clear=m=>{$("slab").textContent=m;["perday","interest","principalOut","total"].forEach(i=>$(i).textContent="—");$("formula").textContent=""};
+ if(!s)return clear("PEHLE SCHEME ADD KAREIN");
+ if(!Number.isFinite(p)||p<=0||!Number.isInteger(d)||d<1)return clear("VALID AMOUNT & DAYS DAALEIN");
+ const sl=s.slabs.find(x=>d>=x.from&&(x.to==null||d<=x.to));
+ if(!sl)return clear(`${d} DAYS KA SLAB SET NAHI — SCHEME MANAGER ME ADD KAREIN`);
+ if(sl.rate===null||sl.rate===undefined)return clear(slabLabel(sl)+" KA RATE SET NAHI — SCHEME MANAGER ME BHAREIN");
+ const r=Number(sl.rate),perDay=p*r/100/basis,interest=perDay*d,total=p+interest;
+ $("slab").textContent=`${slabLabel(sl)} · ${r.toFixed(2)}%`;
+ $("perday").textContent=money(perDay);$("interest").textContent=money(interest);
+ $("principalOut").textContent=money(p);$("total").textContent=money(total);
+ $("formula").textContent=`${s.name} · ${d} days · ${basis}-day basis · Per day = Principal × ${r.toFixed(2)}% ÷ ${basis*100} · Interest = Per day × ${d}`;
+}
+function slabRow(sl){
+ const tr=document.createElement("tr");
+ tr.innerHTML=`<td><input class="cellinput" data-f="from" type="number" min="1" step="1" placeholder="1" value="${sl.from??""}"></td><td><input class="cellinput" data-f="to" type="number" min="1" step="1" placeholder="no limit" value="${sl.to??""}"></td><td><input class="cellinput" data-f="rate" type="number" min="0" step=".01" placeholder="0.00" value="${sl.rate??""}"></td><td><button class="btn danger" type="button" data-rm>✕</button></td>`;
+ tr.querySelector("[data-rm]").addEventListener("click",()=>{const tb=tr.parentNode;tr.remove();tb.dispatchEvent(new Event("input",{bubbles:true}))});
+ return tr;
+}
+function readCard(card,selfId){
+ const name=card.querySelector("[data-name]").value.trim();
+ if(!name)return alert("Scheme name khaali nahi ho sakta."),null;
+ if(schemes.some(s=>s.id!==selfId&&s.name.toLowerCase()===name.toLowerCase()))return alert("Is naam ki scheme pehle se hai: "+name),null;
+ const slabs=[];
+ for(const tr of card.querySelectorAll("[data-slabs] tr")){
+  const g=f=>tr.querySelector(`[data-f="${f}"]`).value.trim();
+  const from=Number(g("from")),to=g("to")===""?null:Number(g("to")),rate=g("rate")===""?null:Number(g("rate"));
+  if(g("from")===""&&g("to")===""&&g("rate")==="")continue;
+  if(!Number.isInteger(from)||from<1)return alert("From day 1 ya usse zyada poora number hona chahiye."),null;
+  if(to!==null&&(!Number.isInteger(to)||to<from))return alert(`To day, From day (${from}) se chhota nahi ho sakta.`),null;
+  if(rate!==null&&(!Number.isFinite(rate)||rate<0))return alert("Rate 0 ya usse zyada hona chahiye."),null;
+  slabs.push({from,to,rate});
+ }
+ if(!slabs.length)return alert("Kam se kam ek slab (days range) rakhein."),null;
+ slabs.sort((a,b)=>a.from-b.from);
+ for(let i=1;i<slabs.length;i++){const p=slabs[i-1];if(p.to===null||slabs[i].from<=p.to)return alert(`Slabs overlap ho rahe hain: ${slabLabel(p)} aur ${slabLabel(slabs[i])}.`),null}
+ return{name,slabs};
+}
+function schemeCard(s){
+ const c=document.createElement("div");c.className="card";
+ c.innerHTML=`<div class="cardhead sh"><input class="cellinput name" data-name maxlength="30" value="${esc(s.name)}"><div class="acts"><button class="btn soft" type="button" data-save>Update</button><button class="btn danger" type="button" data-del>Delete</button></div></div><div class="tablewrap"><table><thead><tr><th>From day</th><th>To day (khaali = no limit)</th><th>Rate % p.a.</th><th></th></tr></thead><tbody data-slabs></tbody></table></div><div class="addbar"><button class="btn soft" type="button" data-addslab>＋ Add slab / days range</button></div>`;
+ const tb=c.querySelector("[data-slabs]"),sv=c.querySelector("[data-save]");
+ s.slabs.forEach(sl=>tb.appendChild(slabRow(sl)));
+ c.addEventListener("input",()=>{sv.className="btn dirty";sv.textContent="Save changes"});
+ c.querySelector("[data-addslab]").addEventListener("click",()=>{
+  const last=[...tb.querySelectorAll('[data-f="to"]')].map(i=>Number(i.value)).filter(Boolean);
+  const nf=last.length?Math.max(...last)+1:1;
+  tb.appendChild(slabRow({from:nf,to:null,rate:null}));tb.dispatchEvent(new Event("input",{bubbles:true}));
+ });
+ sv.addEventListener("click",()=>{
+  const v=readCard(c,s.id);if(!v)return;
+  const bak=[s.name,s.slabs];s.name=v.name;s.slabs=v.slabs;
+  if(!persist()){s.name=bak[0];s.slabs=bak[1];return}
+  drawList();drawSelect();toast(`"${s.name}" updated & saved`);
+ });
+ c.querySelector("[data-del]").addEventListener("click",()=>{
+  if(!confirm(`Scheme "${s.name}" permanently delete karni hai?`))return;
+  const bak=schemes;schemes=schemes.filter(x=>x.id!==s.id);
+  if(!persist()){schemes=bak;return}
+  drawList();drawSelect();toast(`"${s.name}" deleted`);
+ });
+ return c;
+}
+function drawList(){
+ const box=$("schemeList");box.innerHTML="";
+ if(!schemes.length){box.innerHTML='<div class="card"><div class="empty">Koi scheme nahi hai. Upar se nayi scheme add karein.</div></div>';return}
+ schemes.forEach(s=>box.appendChild(schemeCard(s)));
+}
+$("addBtn").addEventListener("click",()=>{
+ const name=$("newName").value.trim();
+ if(!name)return alert("Scheme ka naam daalein.");
+ if(schemes.some(s=>s.name.toLowerCase()===name.toLowerCase()))return alert("Is naam ki scheme pehle se hai: "+name);
+ const id=schemes.reduce((m,x)=>Math.max(m,x.id),0)+1;
+ schemes.push({id,name,slabs:mkSlabs([])});
+ if(!persist()){schemes.pop();return}
+ $("newName").value="";drawList();drawSelect();toast(`"${name}" added — ab niche slabs me rate bharein`);
+});
+["amount","days","scheme","yearBasis"].forEach(id=>{$(id).addEventListener("input",updateCalc);$(id).addEventListener("change",updateCalc)});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ $("calc").classList.toggle("hidden",b.dataset.tab!=="calc");
+ $("master").classList.toggle("hidden",b.dataset.tab!=="master");
+ if(b.dataset.tab==="master")drawList();
+}));
+drawSelect();drawList();
+</script></body></html>
+  
